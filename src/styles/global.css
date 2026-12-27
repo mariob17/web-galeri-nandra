@@ -257,18 +257,24 @@ img {
 
 .carousel-card {
   position: absolute;
+  top: 50%;
   border-radius: 15px;
   overflow: hidden;
   border: none;
   padding: 0;
-  background: #111;
-  transition: all 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+  background: transparent;
+  transition:
+    left 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.45s ease;
 }
 
 .carousel-card img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 460px;
+  max-height: 368px;
   border-radius: 15px;
 }
 
@@ -276,69 +282,16 @@ img {
   position: absolute;
   inset: 0;
   border-radius: 15px;
-  background: rgba(0, 0, 0, 0.4);
-  transition: opacity 0.3s ease;
+  background: rgba(0, 0, 0, 0.42);
+  transition: opacity 0.45s ease;
 }
 
-.carousel-card.slot-0 {
-  left: 67px;
-  top: 30px;
-  width: 250px;
-  height: 378px;
-  z-index: 10;
+.carousel-card.is-active {
   box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
 }
 
-.carousel-card.slot-0 .carousel-card-overlay {
+.carousel-card.is-active .carousel-card-overlay {
   opacity: 0;
-}
-
-.carousel-card.slot-1 {
-  left: 206px;
-  top: 84px;
-  width: 375px;
-  height: 270px;
-  z-index: 9;
-}
-
-.carousel-card.slot-2 {
-  left: 456px;
-  top: 95px;
-  width: 418px;
-  height: 248px;
-  z-index: 8;
-}
-
-.carousel-card.slot-3 {
-  left: 836px;
-  top: 79px;
-  width: 204px;
-  height: 279px;
-  z-index: 7;
-}
-
-.carousel-card.slot-4 {
-  left: 991px;
-  top: 84px;
-  width: 190px;
-  height: 270px;
-  z-index: 6;
-}
-
-.carousel-card.slot-5 {
-  left: 1128px;
-  top: 93px;
-  width: 198px;
-  height: 252px;
-  z-index: 5;
-}
-
-.carousel-card.slot-6 {
-  left: 1275px;
-  top: 102px;
-  width: 168px;
-  height: 234px;
-  z-index: 4;
 }
 
 .carousel-arrow {
@@ -365,17 +318,13 @@ img {
   right: 36px;
 }
 
-.carousel-arrow.next img {
-  transform: rotate(180deg);
-}
-
 .carousel-arrow img {
   width: 100%;
   height: 100%;
 }
 
 .carousel-arrow.next img {
-  transform: scaleX(-1);
+  transform: rotate(180deg);
 }
 
 .about-section {
@@ -1699,6 +1648,15 @@ img {
 
   .detail-container {
     padding: 36px 24px 80px;
+  }
+
+  .carousel-stage {
+    height: 340px;
+  }
+
+  .carousel-card img {
+    max-width: 68vw;
+    max-height: 280px;
   }
 }
 

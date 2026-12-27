@@ -28,19 +28,49 @@ export default function HomePage() {
   }, []);
 
   useEffect(() => {
+    if (activeIndex >= carouselSource.length && carouselSource.length > 0) {
+      setActiveIndex(0);
+    }
+  }, [activeIndex, carouselSource.length]);
+
+  useEffect(() => {
     if (carouselSource.length < 2 || isCarouselPaused) return undefined;
 
     const timer = window.setInterval(() => {
       setActiveIndex((index) => (index + 1) % carouselSource.length);
-    }, 5500);
+    }, 3800);
 
     return () => window.clearInterval(timer);
   }, [carouselSource.length, isCarouselPaused]);
 
-  const visibleSlots = Array.from({ length: Math.min(7, carouselSource.length) }, (_, offset) => {
-    const idx = (activeIndex + offset) % carouselSource.length;
-    return { artwork: carouselSource[idx], slot: offset };
-  });
+  const totalCards = carouselSource.length;
+  const activeCenterX =
+    totalCards <= 1 ? 720 : 230 + (activeIndex / (totalCards - 1)) * (1210 - 230);
+
+  const getCardStyle = (index) => {
+    const offset = index - activeIndex;
+    const distance = Math.abs(offset);
+
+    let centerX = activeCenterX;
+    if (offset < 0) {
+      const leftStep = Math.min(185, (activeCenterX - 95) / Math.max(1, activeIndex));
+      centerX = activeCenterX + offset * leftStep;
+    } else if (offset > 0) {
+      const rightCount = totalCards - 1 - activeIndex;
+      const rightStep = Math.min(185, (1345 - activeCenterX) / Math.max(1, rightCount));
+      centerX = activeCenterX + offset * rightStep;
+    }
+
+    const scales = [1, 0.78, 0.7, 0.63, 0.57];
+    const scale = scales[Math.min(distance, scales.length - 1)];
+    const zIndex = Math.max(1, 20 - distance);
+
+    return {
+      left: `${(centerX / 1440) * 100}%`,
+      zIndex,
+      transform: `translate(-50%, -50%) scale(${scale})`,
+    };
+  };
 
   const handlePrev = () => {
     if (carouselSource.length === 0) return;
@@ -144,24 +174,28 @@ export default function HomePage() {
               <img src={arrowLeft} alt="" />
             </button>
 
-            {visibleSlots.map(({ artwork, slot }) => (
-              <button
-                key={artwork.id}
-                type="button"
-                className={`carousel-card slot-${slot}`}
-                onClick={() => {
-                  if (slot === 0) {
-                    navigate(`/artwork/${artwork.id}`);
-                  } else {
-                    setActiveIndex((prev) => (prev + slot) % carouselSource.length);
-                  }
-                }}
-                aria-label={artwork.title}
-              >
-                <img src={artwork.image} alt={artwork.title} />
-                <span className="carousel-card-overlay" aria-hidden="true" />
-              </button>
-            ))}
+            {carouselSource.map((artwork, index) => {
+              const isActive = index === activeIndex;
+              return (
+                <button
+                  key={artwork.id}
+                  type="button"
+                  className={`carousel-card${isActive ? ' is-active' : ''}`}
+                  style={getCardStyle(index)}
+                  onClick={() => {
+                    if (isActive) {
+                      navigate(`/artwork/${artwork.id}`);
+                    } else {
+                      setActiveIndex(index);
+                    }
+                  }}
+                  aria-label={artwork.title}
+                >
+                  <img src={artwork.image} alt={artwork.title} />
+                  <span className="carousel-card-overlay" aria-hidden="true" />
+                </button>
+              );
+            })}
 
             <button
               type="button"
