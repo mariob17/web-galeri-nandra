@@ -49,6 +49,13 @@ on conflict (id) do nothing;
 alter table public.artworks enable row level security;
 alter table public.contact_settings enable row level security;
 
+-- Pastikan role anon & authenticated memiliki hak akses tabel di schema public
+grant usage on schema public to anon, authenticated;
+grant select on public.artworks to anon;
+grant select, insert, update, delete on public.artworks to authenticated;
+grant select on public.contact_settings to anon;
+grant select, insert, update, delete on public.contact_settings to authenticated;
+
 -- Policy tabel artworks: publik hanya bisa melihat yang Published, admin (authenticated) penuh
 drop policy if exists "Public can view published artworks" on public.artworks;
 create policy "Public can view published artworks"
@@ -139,6 +146,7 @@ create table if not exists public.admins (
 );
 
 alter table public.admins enable row level security;
+grant select on public.admins to authenticated;
 
 drop policy if exists "Authenticated can view admins" on public.admins;
 create policy "Authenticated can view admins"
