@@ -575,8 +575,8 @@ img {
 
 .collection-image img {
   width: 100%;
-  height: 100%;
-  object-fit: cover;
+  height: auto;
+  display: block;
   border-radius: 15px;
 }
 
@@ -674,16 +674,18 @@ img {
 
 .detail-image-frame {
   width: 429px;
-  height: 585px;
+  max-width: 100%;
   border-radius: 15px;
   overflow: hidden;
-  background: #141414;
+  background: transparent;
 }
 
 .detail-image-frame img {
   width: 100%;
-  height: 100%;
-  object-fit: cover;
+  height: auto;
+  max-height: 75vh;
+  object-fit: contain;
+  border-radius: 15px;
 }
 
 .detail-info {
@@ -1571,8 +1573,8 @@ img {
 
 .upload-preview {
   width: 100%;
-  max-height: 200px;
-  object-fit: cover;
+  max-height: 240px;
+  object-fit: contain;
   border-radius: 6px;
 }
 
@@ -1632,7 +1634,6 @@ img {
     width: 100%;
     max-width: 429px;
     height: auto;
-    aspect-ratio: 429 / 585;
   }
 
   .form-two-col {

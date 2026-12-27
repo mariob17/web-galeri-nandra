@@ -17,31 +17,6 @@ const COLLECTION_LETTERS = [
   { char: 'N', transform: 'rotate(-14.96deg) skewX(-4.13deg) translateY(-2px)' },
 ];
 
-const STAGGERED_ASPECTS = [
-  '182 / 275',
-  '272 / 196',
-  '330 / 196',
-  '226 / 308',
-  '218 / 310',
-  '181 / 231',
-  '210 / 293',
-  '190 / 221',
-  '175 / 265',
-  '255 / 183',
-  '266 / 158',
-  '200 / 273',
-  '215 / 306',
-  '191 / 243',
-  '235 / 328',
-  '198 / 231',
-  '166 / 252',
-  '284 / 205',
-  '342 / 203',
-  '178 / 244',
-  '147 / 210',
-  '221 / 282',
-];
-
 export default function CollectionPage() {
   const navigate = useNavigate();
   const { artworks } = useGallery();
@@ -60,23 +35,6 @@ export default function CollectionPage() {
       (item) => item.category.toLowerCase() === selectedCategory.toLowerCase()
     );
   }, [publishedArtworks, selectedCategory]);
-
-  // Expand to match the rich 22-tile staggered gallery layout when viewing All work
-  const displayTiles = useMemo(() => {
-    if (filteredArtworks.length === 0) return [];
-    if (selectedCategory === 'All work' && filteredArtworks.length < 22) {
-      return Array.from({ length: 22 }, (_, i) => ({
-        artwork: filteredArtworks[i % filteredArtworks.length],
-        aspectRatio: STAGGERED_ASPECTS[i % STAGGERED_ASPECTS.length],
-        key: `${filteredArtworks[i % filteredArtworks.length].id}-${i}`,
-      }));
-    }
-    return filteredArtworks.map((artwork, i) => ({
-      artwork,
-      aspectRatio: STAGGERED_ASPECTS[i % STAGGERED_ASPECTS.length],
-      key: artwork.id,
-    }));
-  }, [filteredArtworks, selectedCategory]);
 
   return (
     <div className="collection-page" data-node-id="1:15">
@@ -120,20 +78,20 @@ export default function CollectionPage() {
           </div>
         </div>
 
-        {displayTiles.length === 0 ? (
+        {filteredArtworks.length === 0 ? (
           <div className="collection-empty">
             No published artworks found in this category yet.
           </div>
         ) : (
           <div className="collection-masonry">
-            {displayTiles.map(({ artwork, aspectRatio, key }) => (
+            {filteredArtworks.map((artwork) => (
               <Link
-                key={key}
+                key={artwork.id}
                 to={`/artwork/${artwork.id}`}
                 className="collection-tile"
               >
-                <span className="collection-image" style={{ aspectRatio }}>
-                  <img src={artwork.image} alt="" />
+                <span className="collection-image">
+                  <img src={artwork.image} alt={artwork.title} />
                 </span>
                 <span className="collection-title">{artwork.title}</span>
               </Link>
