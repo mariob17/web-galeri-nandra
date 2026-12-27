@@ -14,10 +14,19 @@ export default function HomePage() {
   const [activeIndex, setActiveIndex] = useState(0);
   const [isScrolled, setIsScrolled] = useState(false);
   const [isCarouselPaused, setIsCarouselPaused] = useState(false);
+  const [isMobileViewport, setIsMobileViewport] = useState(() =>
+    typeof window !== 'undefined' ? window.innerWidth <= 768 : false
+  );
 
   const published = artworks.filter((a) => a.status === 'Published');
   const featuredList = published.filter((a) => a.featured);
   const carouselSource = featuredList.length > 0 ? featuredList : published;
+
+  useEffect(() => {
+    const handleResize = () => setIsMobileViewport(window.innerWidth <= 768);
+    window.addEventListener('resize', handleResize, { passive: true });
+    return () => window.removeEventListener('resize', handleResize);
+  }, []);
 
   useEffect(() => {
     const handleScroll = () => setIsScrolled(window.scrollY > 24);
@@ -44,15 +53,20 @@ export default function HomePage() {
   }, [carouselSource.length, isCarouselPaused]);
 
   const totalCards = carouselSource.length;
-  const activeCenterX =
-    totalCards <= 1 ? 720 : 230 + (activeIndex / (totalCards - 1)) * (1210 - 230);
+  const activeCenterX = isMobileViewport
+    ? 720
+    : totalCards <= 1
+      ? 720
+      : 230 + (activeIndex / (totalCards - 1)) * (1210 - 230);
 
   const getCardStyle = (index) => {
     const offset = index - activeIndex;
     const distance = Math.abs(offset);
 
     let centerX = activeCenterX;
-    if (offset < 0) {
+    if (isMobileViewport) {
+      centerX = 720 + offset * 340;
+    } else if (offset < 0) {
       const leftStep = Math.min(185, (activeCenterX - 95) / Math.max(1, activeIndex));
       centerX = activeCenterX + offset * leftStep;
     } else if (offset > 0) {

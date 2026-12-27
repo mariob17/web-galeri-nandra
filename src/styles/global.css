@@ -1567,12 +1567,26 @@ img {
 /* ==================== RESPONSIVE ==================== */
 @media (max-width: 1200px) {
   .home-hero-visual {
-    opacity: 0.28;
-    right: -60px;
+    right: 0;
+    transform: scale(0.84);
+    transform-origin: bottom right;
+  }
+
+  .home-hero-copy {
+    padding: 72px 0 0 48px;
+    max-width: 560px;
+  }
+
+  .home-hero-title {
+    font-size: 54px;
   }
 
   .collection-masonry {
     column-count: 3;
+  }
+
+  .detail-container {
+    padding: 56px 40px 96px;
   }
 
   .detail-grid {
@@ -1585,30 +1599,130 @@ img {
     height: auto;
   }
 
+  .detail-info {
+    padding-top: 12px;
+  }
+
+  .detail-category {
+    margin-bottom: 40px;
+  }
+
   .form-two-col {
     grid-template-columns: 1fr;
   }
 }
 
 @media (max-width: 900px) {
+  .home-navbar {
+    height: auto;
+    min-height: 68px;
+  }
+
   .home-navbar-inner {
-    padding: 0 24px;
+    padding: 12px 24px;
+    gap: 12px;
+    flex-wrap: wrap;
   }
 
   .home-nav-links {
     gap: 20px;
   }
 
+  .home-hero-wrapper {
+    height: auto;
+    padding-bottom: 48px;
+  }
+
   .home-hero-copy {
-    padding: 56px 24px 0;
+    padding: 44px 24px 0;
+    max-width: 100%;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
   }
 
   .home-hero-title {
-    font-size: 46px;
+    font-size: 44px;
+  }
+
+  .home-hero-subtitle {
+    font-size: 26px;
+    margin-bottom: 24px;
+  }
+
+  .home-hero-visual {
+    position: relative;
+    right: auto;
+    top: auto;
+    width: 340px;
+    height: 300px;
+    margin: 28px auto 0;
+    transform: none;
+    opacity: 1;
+  }
+
+  .home-hero-circles {
+    width: 100%;
+    height: 270px;
+  }
+
+  .home-hero-character-box {
+    left: 50%;
+    transform: translateX(-50%);
+    top: 32px;
+    width: 185px;
+    height: 268px;
+  }
+
+  .home-wave-wrap {
+    height: 84px;
+  }
+
+  .home-wave-svg {
+    top: -45px;
+    height: 380px;
   }
 
   .best-work-heading {
     margin-left: 24px;
+  }
+
+  .carousel-stage {
+    height: 340px;
+  }
+
+  .carousel-card img {
+    max-width: 62vw;
+    max-height: 270px;
+  }
+
+  .carousel-arrow {
+    width: 40px;
+    height: 40px;
+    top: 50%;
+    transform: translateY(-50%);
+  }
+
+  .carousel-arrow:hover {
+    transform: translateY(-50%) scale(1.08);
+  }
+
+  .carousel-arrow.prev {
+    left: 12px;
+  }
+
+  .carousel-arrow.next {
+    right: 12px;
+  }
+
+  .about-section {
+    margin-top: 48px;
+    padding: 0 24px;
+  }
+
+  .about-body {
+    font-size: 18px;
   }
 
   .summary-grid,
@@ -1622,15 +1736,40 @@ img {
 
   .admin-sidebar {
     width: 100%;
-    padding: 20px;
+    padding: 16px 20px;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
   }
 
-  .admin-menu-label {
-    margin-top: 20px;
+  .admin-menu-label,
+  .admin-sidebar-spacer,
+  .admin-sidebar-divider,
+  .admin-panel-label {
+    display: none;
+  }
+
+  .admin-nav {
+    flex-direction: row;
+    flex-wrap: wrap;
+    width: 100%;
+    order: 3;
+    gap: 6px;
+  }
+
+  .admin-nav-item {
+    padding: 9px 12px;
+    font-size: 12px;
+  }
+
+  .admin-sidebar-footer {
+    padding-top: 0;
   }
 
   .admin-main {
-    padding: 24px;
+    padding: 20px;
   }
 
   .admin-table-card {
@@ -1642,21 +1781,240 @@ img {
     min-width: 720px;
   }
 
+  .collection-container {
+    padding: 16px 20px 56px;
+  }
+
+  .collection-letter {
+    font-size: clamp(34px, 9.5vw, 64px);
+  }
+
   .collection-masonry {
     column-count: 2;
+    column-gap: 14px;
   }
 
   .detail-container {
     padding: 36px 24px 80px;
   }
+}
+
+@media (max-width: 640px) {
+  .home-navbar-inner {
+    padding: 10px 16px;
+    justify-content: center;
+  }
+
+  .home-brand {
+    font-size: 26px;
+    width: 100%;
+    text-align: center;
+  }
+
+  .home-nav-links {
+    gap: 16px;
+    font-size: 16px;
+  }
+
+  .home-nav-link {
+    font-size: 16px;
+  }
+
+  .home-hero-copy {
+    padding: 32px 16px 0;
+  }
+
+  .home-hero-title {
+    font-size: 36px;
+  }
+
+  .home-hero-subtitle {
+    font-size: 22px;
+  }
+
+  .explore-btn {
+    width: 100%;
+    max-width: 260px;
+    height: 50px;
+    font-size: 20px;
+  }
+
+  .best-work-heading {
+    margin-left: 16px;
+    font-size: 26px;
+  }
 
   .carousel-stage {
-    height: 340px;
+    height: 290px;
   }
 
   .carousel-card img {
-    max-width: 68vw;
-    max-height: 280px;
+    max-width: 64vw;
+    max-height: 235px;
+  }
+
+  .about-heading {
+    font-size: 26px;
+    margin-bottom: 16px;
+  }
+
+  .about-body {
+    font-size: 16px;
+  }
+
+  .home-footer {
+    margin-top: 44px;
+    gap: 14px 20px;
+    padding: 0 16px 20px;
+  }
+
+  .social-link {
+    font-size: 16px;
+  }
+
+  .instagram-icon {
+    width: 26px;
+    height: 26px;
+  }
+
+  .collection-container {
+    padding: 12px 14px 48px;
+  }
+
+  .collection-header {
+    min-height: 64px;
+    margin-bottom: 10px;
+  }
+
+  .collection-controls {
+    gap: 12px;
+    margin-bottom: 22px;
+  }
+
+  .collection-back-btn {
+    width: 34px;
+    height: 34px;
+  }
+
+  .collection-pills {
+    gap: 8px;
+  }
+
+  .category-pill {
+    height: 34px;
+    min-width: auto;
+    padding: 0 14px;
+    font-size: 16px;
+  }
+
+  .collection-masonry {
+    column-count: 2;
+    column-gap: 12px;
+  }
+
+  .collection-tile {
+    margin-bottom: 14px;
+  }
+
+  .collection-title {
+    font-size: 13px;
+    padding: 8px 10px;
+    margin-top: 6px;
+    border-radius: 12px;
+  }
+
+  .detail-container {
+    padding: 24px 16px 64px;
+  }
+
+  .detail-header {
+    gap: 14px;
+    margin-bottom: 20px;
+  }
+
+  .detail-title {
+    font-size: clamp(24px, 7vw, 34px);
+    letter-spacing: 2px;
+  }
+
+  .detail-desc-label,
+  .detail-desc-text {
+    font-size: 16px;
+  }
+
+  .detail-category {
+    font-size: 20px;
+    margin-bottom: 28px;
+  }
+
+  .detail-price-label,
+  .detail-price-value {
+    font-size: 26px;
+  }
+
+  .detail-availability {
+    font-size: 20px;
+  }
+
+  .detail-availability-row {
+    margin-bottom: 28px;
+  }
+
+  .chat-order-btn {
+    width: 100%;
+    max-width: 100%;
+    height: 56px;
+    font-size: 26px;
+    letter-spacing: 2px;
+  }
+
+  .chat-order-btn img {
+    width: 34px;
+    height: 34px;
+  }
+
+  .detail-orb {
+    width: 52px;
+    height: 52px;
+    right: 12px;
+    bottom: 12px;
+    opacity: 0.35;
+  }
+
+  .admin-main {
+    padding: 18px 16px;
+    gap: 20px;
+  }
+
+  .admin-page-title {
+    font-size: 26px;
+  }
+
+  .form-card {
+    padding: 18px;
+  }
+
+  .form-row-2,
+  .availability-group {
+    grid-template-columns: 1fr;
+  }
+
+  .form-actions-buttons {
+    width: 100%;
+    flex-wrap: wrap;
+  }
+
+  .login-form-pane {
+    padding: 32px 20px;
+  }
+
+  .login-title {
+    font-size: 32px;
+    margin-bottom: 36px;
+  }
+
+  .login-fields {
+    gap: 18px;
   }
 }
 
