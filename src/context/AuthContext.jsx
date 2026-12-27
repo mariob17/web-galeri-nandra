@@ -1,5 +1,5 @@
 import { createContext, useCallback, useContext, useEffect, useState } from 'react';
-import { isSupabaseEnabled, supabase } from '../lib/supabase';
+import { createEphemeralSupabaseClient, isSupabaseEnabled, supabase } from '../lib/supabase';
 
 const TOKEN_KEY = 'nandra_admin_token_v1';
 const AuthContext = createContext(null);
@@ -41,7 +41,8 @@ function resolveSupabaseEmail(usernameOrEmail) {
   const clean = String(usernameOrEmail || '').trim();
   if (!clean) return '';
   if (clean.includes('@')) return clean;
-  return `${clean}@nandra.local`;
+  const safeUser = clean.toLowerCase().replace(/[^a-z0-9._-]/g, '');
+  return `${safeUser}@genmushinra.com`;
 }
 
 export function AuthProvider({ children }) {
@@ -131,6 +132,11 @@ export function AuthProvider({ children }) {
       });
 
       if (error) {
+        if (error.message?.toLowerCase().includes('email not confirmed')) {
+          throw new Error(
+            'Email belum dikonfirmasi di Supabase. Matikan "Confirm email" di Supabase Auth → Providers → Email atau konfirmasi user di menu Users.'
+          );
+        }
         throw new Error('Username/email atau password salah.');
       }
 
@@ -157,6 +163,73 @@ export function AuthProvider({ children }) {
     return data.user;
   }, []);
 
+  const registerAdmin = useCallback(
+    async (username, password) => {
+      if (isSupabaseEnabled) {
+        const client = createEphemeralSupabaseClient();
+        if (!client) {
+          throw new Error('Konfigurasi Supabase belum tersedia.');
+        }
+
+        const email = resolveSupabaseEmail(username);
+        const { data, error } = await client.auth.signUp({
+          email,
+          password,
+        });
+
+        if (error) {
+          throw new Error(error.message || 'Pendaftaran gagal.');
+        }
+
+        const cleanUsername = email.split('@')[0];
+        return {
+          id: data.user?.id,
+          username: cleanUsername,
+          email,
+          needsEmailConfirmation: Boolean(data.user && !data.session),
+        };
+      }
+
+      const response = await fetch('/api/admins', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          ...(token ? { Authorization: `Bearer ${token}` } : {}),
+        },
+        body: JSON.stringify({ username: String(username || '').trim(), password }),
+      });
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok) {
+        throw new Error(data.error || 'Pendaftaran gagal.');
+      }
+      return data;
+    },
+    [token]
+  );
+
+  const listAdmins = useCallback(async () => {
+    if (isSupabaseEnabled && supabase) {
+      const { data, error } = await supabase
+        .from('admins')
+        .select('id, username, email, created_at')
+        .order('created_at', { ascending: false });
+
+      if (error) {
+        throw new Error(error.message || 'Gagal memuat daftar admin.');
+      }
+      return data || [];
+    }
+
+    const response = await fetch('/api/admins', {
+      headers: { Authorization: `Bearer ${token}` },
+    });
+    const data = await response.json().catch(() => ({}));
+    if (!response.ok) {
+      throw new Error(data.error || 'Gagal memuat daftar admin.');
+    }
+    return data;
+  }, [token]);
+
   const logout = useCallback(async () => {
     if (isSupabaseEnabled && supabase) {
       await supabase.auth.signOut().catch(() => {});
@@ -178,6 +251,8 @@ export function AuthProvider({ children }) {
         authLoading,
         isAuthenticated: Boolean(user && token),
         login,
+        registerAdmin,
+        listAdmins,
         logout,
       }}
     >

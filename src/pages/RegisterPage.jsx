@@ -1,9 +1,11 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
+import { useAuth } from '../context/AuthContext';
 import loginArtwork from '../assets/figma/art-smithsonian.png';
 
 export default function RegisterPage() {
   const navigate = useNavigate();
+  const { registerAdmin } = useAuth();
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
@@ -21,19 +23,14 @@ export default function RegisterPage() {
 
     setSubmitting(true);
     try {
-      const response = await fetch('/api/admins', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ username: username.trim(), password }),
-      });
-      const data = await response.json().catch(() => ({}));
-      if (!response.ok) {
-        throw new Error(data.error || 'Pendaftaran gagal.');
-      }
+      const created = await registerAdmin(username.trim(), password);
+      const notice = created.needsEmailConfirmation
+        ? 'Akun dibuat, namun Supabase meminta konfirmasi email. Matikan "Confirm email" di Supabase Auth → Providers → Email atau konfirmasi manual di menu Users.'
+        : 'Akun admin berhasil dibuat. Silakan login.';
 
       navigate('/login', {
         replace: true,
-        state: { notice: 'Akun admin berhasil dibuat. Silakan login.' },
+        state: { notice },
       });
     } catch (err) {
       setError(err.message || 'Pendaftaran gagal.');
@@ -61,7 +58,7 @@ export default function RegisterPage() {
 
           <div className="register-fields">
             <label className="register-field">
-              <span>Username</span>
+              <span>Username / Email</span>
               <input
                 type="text"
                 className="login-input"

@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import AdminLayout from '../../components/AdminLayout';
 import { useAuth } from '../../context/AuthContext';
@@ -12,27 +12,19 @@ function formatCreatedAt(value) {
 }
 
 export default function AdminsPage() {
-  const { token, user } = useAuth();
+  const { user, listAdmins } = useAuth();
   const location = useLocation();
   const [admins, setAdmins] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
 
-  const loadAdmins = useCallback(async () => {
-    const response = await fetch('/api/admins', {
-      headers: { Authorization: `Bearer ${token}` },
-    });
-    const data = await response.json().catch(() => ({}));
-    if (!response.ok) {
-      throw new Error(data.error || 'Gagal memuat daftar admin.');
-    }
-    setAdmins(data);
-  }, [token]);
-
   useEffect(() => {
     let cancelled = false;
     setLoading(true);
-    loadAdmins()
+    listAdmins()
+      .then((data) => {
+        if (!cancelled) setAdmins(data);
+      })
       .catch((err) => {
         if (!cancelled) setError(err.message || 'Gagal memuat daftar admin.');
       })
@@ -43,7 +35,7 @@ export default function AdminsPage() {
     return () => {
       cancelled = true;
     };
-  }, [loadAdmins]);
+  }, [listAdmins]);
 
   return (
     <AdminLayout>

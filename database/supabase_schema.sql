@@ -129,3 +129,47 @@ create policy "Admin can delete artwork images"
   on storage.objects for delete
   to authenticated
   using (bucket_id = 'artworks');
+
+-- Tabel daftar admin yang sinkron otomatis dengan Supabase Auth (auth.users)
+create table if not exists public.admins (
+  id uuid primary key references auth.users(id) on delete cascade,
+  username text not null,
+  email text not null unique,
+  created_at timestamptz not null default now()
+);
+
+alter table public.admins enable row level security;
+
+drop policy if exists "Authenticated can view admins" on public.admins;
+create policy "Authenticated can view admins"
+  on public.admins for select
+  to authenticated
+  using (true);
+
+create or replace function public.handle_new_admin_user()
+returns trigger
+language plpgsql
+security definer set search_path = public
+as $$
+begin
+  insert into public.admins (id, username, email, created_at)
+  values (
+    new.id,
+    split_part(coalesce(new.email, 'admin'), '@', 1),
+    coalesce(new.email, ''),
+    coalesce(new.created_at, now())
+  )
+  on conflict (id) do nothing;
+  return new;
+end;
+$$;
+
+drop trigger if exists on_auth_user_created on auth.users;
+create trigger on_auth_user_created
+  after insert on auth.users
+  for each row execute procedure public.handle_new_admin_user();
+
+insert into public.admins (id, username, email, created_at)
+select id, split_part(coalesce(email, 'admin'), '@', 1), coalesce(email, ''), created_at
+from auth.users
+on conflict (id) do nothing;

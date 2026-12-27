@@ -5,7 +5,7 @@ import { useAuth } from '../../context/AuthContext';
 
 export default function RegisterAdminPage() {
   const navigate = useNavigate();
-  const { token } = useAuth();
+  const { registerAdmin } = useAuth();
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
@@ -23,22 +23,15 @@ export default function RegisterAdminPage() {
 
     setSubmitting(true);
     try {
-      const response = await fetch('/api/admins', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Authorization: `Bearer ${token}`,
-        },
-        body: JSON.stringify({ username: username.trim(), password }),
-      });
-      const data = await response.json().catch(() => ({}));
-      if (!response.ok) {
-        throw new Error(data.error || 'Gagal mendaftarkan admin.');
-      }
+      const data = await registerAdmin(username.trim(), password);
 
       navigate('/admin/admins', {
         replace: true,
-        state: { notice: `Admin "${data.username}" berhasil didaftarkan.` },
+        state: {
+          notice: data.needsEmailConfirmation
+            ? `Admin "${data.username}" didaftarkan, tetapi masih menunggu konfirmasi email di Supabase.`
+            : `Admin "${data.username}" berhasil didaftarkan.`,
+        },
       });
     } catch (err) {
       setError(err.message || 'Gagal mendaftarkan admin.');
@@ -83,7 +76,7 @@ export default function RegisterAdminPage() {
         </div>
 
         <label className="form-field">
-          <span className="form-label">Username</span>
+          <span className="form-label">Username / Email</span>
           <input
             type="text"
             className="form-input"
