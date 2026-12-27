@@ -7,7 +7,7 @@ import line3 from '../assets/figma/line-3.svg';
 import whatsappIcon from '../assets/figma/whatsapp-icon.png';
 import ellipse5 from '../assets/figma/ellipse-5.svg';
 
-const ORDER_EMAIL = 'baha.mario17@gmail.com';
+const ORDER_EMAIL = 'genmushinra@gmail.com';
 
 function buildWhatsAppUrl(rawPhone, artworkTitle) {
   const digits = String(rawPhone || '').replace(/\D/g, '');

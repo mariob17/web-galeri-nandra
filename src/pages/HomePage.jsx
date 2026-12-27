@@ -7,6 +7,7 @@ import waveSection from '../assets/figma/wave-section.svg';
 import arrowLeft from '../assets/figma/arrow-left.svg';
 import arrowRight from '../assets/figma/arrow-right.svg';
 import instagramIcon from '../assets/figma/instagram-icon.png';
+import genmushinraLogo from '../assets/figma/genmushinra-logo.png';
 
 export default function HomePage() {
   const navigate = useNavigate();
@@ -64,6 +65,7 @@ export default function HomePage() {
       <header className={`home-navbar${isScrolled ? ' is-scrolled' : ''}`} data-node-id="96:269">
         <div className="home-navbar-inner">
           <Link to="/" className="home-brand" data-node-id="2:74">
+            <img className="home-brand-logo" src={genmushinraLogo} alt="" />
             Genmushinra
           </Link>
           <nav className="home-nav-links" data-node-id="33:615">
