@@ -150,7 +150,7 @@ const SEED_ARTWORKS = [
 
 const SEED_CONTACT = {
   id: 1,
-  whatsapp_number: '081234567890',
+  whatsapp_number: '+62 812-2523-1581',
   instagram_url: 'https://instagram.com/genmushinra',
   instagram_handle: '@/genmushinra',
   x_url: 'https://x.com/genmushinra',
@@ -254,12 +254,14 @@ export async function ensureDatabaseReady() {
 
   await pool.query(
     `UPDATE contact_settings
-     SET instagram_url = IF(instagram_url = 'https://instagram.com/urname', ?, instagram_url),
+     SET whatsapp_number = IF(whatsapp_number = '081234567890', ?, whatsapp_number),
+         instagram_url = IF(instagram_url = 'https://instagram.com/urname', ?, instagram_url),
          instagram_handle = IF(instagram_handle = '@instagram', ?, instagram_handle),
          x_url = IF(x_url = 'https://x.com/urname', ?, x_url),
          about_us = IF(about_us LIKE 'Lorem ipsum vestibulum sit leo nisl amet scelerisque%', ?, about_us)
      WHERE id = ?`,
     [
+      SEED_CONTACT.whatsapp_number,
       SEED_CONTACT.instagram_url,
       SEED_CONTACT.instagram_handle,
       SEED_CONTACT.x_url,

@@ -138,7 +138,7 @@ export const INITIAL_ARTWORKS = [
 ];
 
 export const INITIAL_CONTACT = {
-  whatsappNumber: '081234567890',
+  whatsappNumber: '+62 812-2523-1581',
   instagramUrl: 'https://instagram.com/genmushinra',
   instagramHandle: '@/genmushinra',
   xUrl: 'https://x.com/genmushinra',
