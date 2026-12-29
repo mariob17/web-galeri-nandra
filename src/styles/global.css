@@ -381,6 +381,11 @@ img {
   object-fit: cover;
 }
 
+.contact-email-icon {
+  font-size: 27px;
+  line-height: 1;
+}
+
 .footer-admin-link {
   font-family: var(--font-sans);
   font-size: 13px;

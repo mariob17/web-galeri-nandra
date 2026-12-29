@@ -108,7 +108,7 @@ export default function HomePage() {
       <header className={`home-navbar${isScrolled ? ' is-scrolled' : ''}`} data-node-id="96:269">
         <div className="home-navbar-inner">
           <Link to="/" className="home-brand" data-node-id="2:74">
-            Genmushinra
+            GENMUSHINRA
           </Link>
           <nav className="home-nav-links" data-node-id="33:615">
             <button
@@ -252,7 +252,7 @@ export default function HomePage() {
               <span>{contact.instagramHandle || '@/genmushinra'}</span>
             </a>
             <a className="social-link" href="mailto:genmushinra@gmail.com">
-              <span>Email</span>
+              <span className="contact-email-icon" aria-hidden="true">✉</span>
               <span>genmushinra@gmail.com</span>
             </a>
           </footer>
